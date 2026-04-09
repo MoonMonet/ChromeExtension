@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "MoonMonet Themes Extension",
+  "version": "1.0.0",
+  "description": "Custom Extension for MoonMonet browser themes, allowing you to customize them!",
+  "author": "noxygalaxy",
+  "homepage_url": "https://moonmonet.lol",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://music.youtube.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"]
+    }
+  ],
+  "permissions": ["storage", "unlimitedStorage"],
+  "host_permissions": ["https://raw.githubusercontent.com/*"],
+  "web_accessible_resources": [
+    {
+      "resources": ["themes/*.css"],
+      "matches": ["*://music.youtube.com/*"]
+    }
+  ]
+}

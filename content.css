@@ -1,0 +1,149 @@
+#moonmonet-settings-btn {
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--md-sys-color-on-surface-variant, #fff);
+  margin-right: 8px;
+  transition: background-color 0.2s ease;
+}
+#moonmonet-settings-btn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+#moonmonet-settings-btn svg {
+  fill: currentColor;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+}
+#moonmonet-settings-popup {
+  position: absolute;
+  width: 320px;
+  background: var(--md-sys-color-surface-container-high, #2b2930);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  padding: 16px;
+  display: none;
+  flex-direction: column;
+  gap: 16px;
+  z-index: 9999;
+  color: var(--md-sys-color-on-surface, #e6e1e5);
+  font-family: inherit;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 0.2s ease, transform 0.3s cubic-bezier(0.2, 0, 0, 1);
+}
+#moonmonet-settings-popup.show {
+  display: flex;
+  opacity: 1;
+  transform: translateY(0);
+}
+#moonmonet-settings-popup h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  border-bottom: 1px solid var(--md-sys-color-surface-variant, #49454f);
+  padding-bottom: 8px;
+}
+.moonmonet-setting-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+}
+.moonmonet-switch {
+  position: relative;
+  display: inline-block;
+  width: 52px;
+  height: 32px;
+}
+.moonmonet-switch input { 
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.moonmonet-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: var(--md-sys-color-surface-variant, #49454f);
+  transition: .4s cubic-bezier(0.2, 0, 0, 1);
+  border-radius: 34px;
+}
+.moonmonet-slider:before {
+  position: absolute;
+  content: "";
+  height: 24px;
+  width: 24px;
+  left: 4px;
+  bottom: 4px;
+  background-color: var(--md-sys-color-on-surface-variant, #cac4d0);
+  transition: .4s cubic-bezier(0.2, 0, 0, 1);
+  border-radius: 50%;
+}
+input:checked + .moonmonet-slider {
+  background-color: var(--md-sys-color-primary, #d0bcff);
+}
+input:focus + .moonmonet-slider {
+  box-shadow: 0 0 1px var(--md-sys-color-primary, #d0bcff);
+}
+input:checked + .moonmonet-slider:before {
+  transform: translateX(20px);
+  background-color: var(--md-sys-color-on-primary, #381e72);
+  width: 24px;
+  height: 24px;
+}
+.md-dropdown {
+  position: relative;
+  background: var(--md-sys-color-surface-variant, #49454f);
+  color: var(--md-sys-color-on-surface, #e6e0e9);
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 140px;
+  user-select: none;
+  font-family: inherit;
+  font-size: 14px;
+}
+.md-dropdown svg {
+  fill: currentColor;
+  width: 20px;
+  height: 20px;
+  transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1);
+  pointer-events: none;
+}
+.md-dropdown.open svg {
+  transform: rotate(180deg);
+}
+.md-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: var(--md-sys-color-surface-container-highest, #36343b);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  display: none;
+  flex-direction: column;
+  z-index: 10000;
+  overflow: hidden;
+}
+.md-dropdown.open .md-dropdown-menu {
+  display: flex;
+}
+.md-dropdown-item {
+  padding: 10px 16px;
+  transition: background-color 0.2s ease;
+}
+.md-dropdown-item:hover, .md-dropdown-item.selected {
+  background: var(--md-sys-color-secondary-container, #4a4458);
+  color: var(--md-sys-color-on-secondary-container, #e8def8);
+}
